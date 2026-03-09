@@ -1,0 +1,348 @@
+:root {
+  --cream: #f9f7f2;
+  --white: #ffffff;
+  --text: #333333;
+  --btn-shadow: 0 4px 0 #cccccc;
+  --btn-shadow-active: 0 2px 0 #cccccc;
+  --border: 1px solid #dddddd;
+  --writer-stroke: #333333;
+  --writer-outline: #dddddd;
+}
+
+body.dark-mode {
+  --cream: #121212;
+  --white: #1e1e1e;
+  --text: #e0e0e0;
+  --btn-shadow: 0 4px 0 #000000;
+  --btn-shadow-active: 0 2px 0 #000000;
+  --border: 1px solid #333333;
+  --writer-stroke: #ffffff;
+  --writer-outline: #444444;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--cream);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#app {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  text-align: center;
+}
+
+.view {
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.btn {
+  background: var(--white);
+  border: var(--border);
+  padding: 12px 24px;
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: var(--btn-shadow-active);
+}
+
+.back-btn, .lang-switch, .theme-switch {
+  background: var(--white);
+  border: var(--border);
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 0 #cccccc;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  transition: all 0.1s ease;
+}
+
+body.dark-mode .back-btn, 
+body.dark-mode .lang-switch, 
+body.dark-mode .theme-switch {
+  box-shadow: 0 2px 0 #000000;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+}
+
+.theme-switch {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.top-right-btns {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.top-right-btns .lang-switch, 
+.top-right-btns .theme-switch {
+  position: static;
+}
+
+.back-btn:active, .lang-switch:active, .theme-switch:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #cccccc;
+}
+
+body.dark-mode .back-btn:active, 
+body.dark-mode .lang-switch:active, 
+body.dark-mode .theme-switch:active {
+  box-shadow: 0 1px 0 #000000;
+}
+
+/* Card Container & Flip */
+.card-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 450px;
+  margin: 20px auto;
+  height: 350px;
+  position: relative;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.fc-front, .fc-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  background: var(--white);
+  border: var(--border);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  left: 0;
+  top: 0;
+}
+
+.fc-back {
+  transform: rotateY(180deg);
+}
+
+.large-char {
+  font-size: 5rem;
+  margin: 0;
+}
+
+.pinyin {
+  font-size: 1.8rem;
+  margin: 10px 0;
+  color: #666;
+}
+
+.nav-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 450px;
+  padding: 0 20px;
+}
+
+.wr-nav-controls {
+  margin: -45px auto 0; /* Keep writing mode high */
+}
+
+.fc-nav-controls {
+  margin: 45px auto 0; /* Move flashcard arrows down */
+}
+
+.arrow-btn {
+  font-size: 3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.05s ease;
+}
+
+.arrow-btn:active {
+  transform: translateY(2px);
+}
+
+.writing-container {
+  width: 250px;
+  height: 250px;
+  border: var(--border);
+  margin: 20px auto;
+  background: var(--white);
+}
+
+.char-selector {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.char-tab {
+  background: var(--white);
+  border: var(--border);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 0 #ccc;
+  color: var(--text);
+}
+
+body.dark-mode .char-tab {
+  box-shadow: 0 2px 0 #000000;
+}
+
+.char-tab.active {
+  background: #eee;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  transform: translateY(1px);
+}
+
+body.dark-mode .char-tab.active {
+  background: #333;
+}
+
+.controls {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.switch-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.feedback {
+  font-weight: bold;
+  margin-top: 15px;
+  height: 20px;
+}
+
+.green { color: #2e7d32; }
+.red { color: #c62828; }
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.char-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.voice-btn {
+  background: var(--white);
+  border: var(--border);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 2px 0 #eee;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+body.dark-mode .voice-btn {
+  box-shadow: 0 2px 0 #000000;
+}
+
+.voice-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #eee;
+}
+
+body.dark-mode .voice-btn:active {
+  box-shadow: 0 1px 0 #000000;
+}
+
+@media (max-width: 600px) {
+    .back-btn, .top-right-btns, .theme-switch { top: 10px; }
+    .back-btn { left: 10px; }
+    .top-right-btns, .theme-switch { right: 10px; }
+    h1 { font-size: 2rem; }
+    .large-char { font-size: 4rem; }
+}

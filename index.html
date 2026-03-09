@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chineze</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="hanzi-writer.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Main Page -->
+        <div id="main-page" class="view">
+            <button id="theme-btn-main" class="theme-switch" onclick="toggleTheme()">&#9728;&#xFE0E;</button>
+            <h1>Chineze</h1>
+            <button class="btn" onclick="navigateTo('selection')">madrianbean</button>
+        </div>
+
+        <!-- Selection Page -->
+        <div id="selection-page" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('main')">&#8592;</button>
+            <div class="grid-5">
+                <button class="btn" onclick="selectHSK('HSK1')">HSK1</button>
+                <button class="btn" onclick="selectHSK('HSK2')">HSK2</button>
+                <button class="btn" onclick="selectHSK('HSK3')">HSK3</button>
+                <button class="btn" onclick="selectHSK('HSK4')">HSK4</button>
+                <button class="btn" onclick="selectHSK('HSK5')">HSK5</button>
+            </div>
+        </div>
+
+        <!-- Mode Selection Page -->
+        <div id="mode-page" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('selection')">&#8592;</button>
+            <button class="btn" onclick="selectMode('flashcards')">CARD</button>
+            <button class="btn" onclick="selectMode('writing')">DRAW</button>
+        </div>
+
+        <!-- Submode Selection Page -->
+        <div id="submode-page" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('mode')">&#8592;</button>
+            <button class="btn" onclick="selectSubmode('practice')">LEARN</button>
+            <button class="btn" onclick="selectSubmode('test')">TEST</button>
+        </div>
+
+        <!-- Unit Selection Page -->
+        <div id="unit-page" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('submode')">&#8592;</button>
+            <div id="unit-list" class="grid-5"></div>
+        </div>
+
+        <!-- Flashcard View -->
+        <div id="flashcard-view" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('unit')">&#8592;</button>
+            <div class="top-right-btns">
+                <button class="lang-switch" onclick="toggleLanguage()">LANG</button>
+            </div>
+            
+            <div class="card-container">
+                <div class="card" id="fc-card" onclick="flipCard()">
+                    <!-- Front Face -->
+                    <div class="fc-front">
+                        <div class="char-container">
+                            <p class="large-char" id="fc-char"></p>
+                        </div>
+                    </div>
+                    <!-- Back Face -->
+                    <div class="fc-back">
+                        <p class="pinyin" id="fc-pinyin"></p>
+                        <p id="fc-meaning"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-controls fc-nav-controls">
+                <button class="arrow-btn" onclick="prevCard()">&#8592;</button>
+                <div id="fc-audio-container" class="hidden">
+                    <button class="voice-btn" onclick="speakChar()">&#128266;&#xFE0E;</button>
+                </div>
+                <button class="arrow-btn" onclick="nextCard()">&#8594;</button>
+            </div>
+        </div>
+
+        <!-- Writing View -->
+        <div id="writing-view" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('unit')">&#8592;</button>
+            <div class="top-right-btns">
+                <button class="lang-switch" onclick="toggleLanguage()">LANG</button>
+            </div>
+            
+            <div class="card" style="height: auto; padding-bottom: 20px;">
+                <div class="char-container">
+                    <p class="large-char" id="wr-char-hint"></p>
+                    <button class="voice-btn" onclick="speakChar()">&#128266;&#xFE0E;</button>
+                </div>
+                <p class="pinyin" id="wr-pinyin"></p>
+                <p id="wr-meaning"></p>
+
+                <div id="wr-char-selector" class="char-selector"></div>
+                <div id="hanzi-target" class="writing-container"></div>
+                
+                <div class="controls">
+                    <button class="btn" style="min-width:50px" onclick="writerStepBackward()">&#171;</button>
+                    <button class="btn" id="play-pause-btn" style="min-width:50px" onclick="togglePlayPause()">&#9654;</button>
+                    <button class="btn" style="min-width:50px" onclick="writerStepForward()">&#187;</button>
+                </div>
+
+                <div class="switch-group">
+                    <button class="btn" onclick="toggleWritingMode()" id="toggle-writing-btn">ANI</button>
+                    <button class="btn" onclick="toggleHint()" id="toggle-hint-btn">HINT</button>
+                </div>
+                <div id="wr-feedback" class="feedback"></div>
+            </div>
+            <div class="nav-controls wr-nav-controls">
+                <button class="arrow-btn" onclick="prevCard()">&#8592;</button>
+                <button class="arrow-btn" onclick="nextCard()">&#8594;</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
